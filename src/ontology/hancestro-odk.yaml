@@ -3,8 +3,6 @@ title: "The Human Ancestry Ontology"
 github_org: ebispot
 git_main_branch: main
 repo: hancestro
-report_fail_on: ERROR
-reasoner: ELK
 use_mappings: true
 documentation: 
   documentation_system: mkdocs
@@ -18,17 +16,18 @@ release_artefacts:
   - base
   - full
 edit_format: ofn
+manage_import_declarations: false
 import_group:
   products:
     - id: obi
-      use_base: TRUE
+      use_variant: base
       module_type: custom
     - id: bfo
       make_base: TRUE
       module_type: slme
       module_type_slme: BOT
     - id: ro
-      use_base: TRUE
+      use_variant: base
     - id: afpo
       module_type: custom
 components:
@@ -53,24 +52,26 @@ sssom_mappingset_group:
     - id: hancestro-to-external
       maintenance: manual
       release_mappings: true
-robot_report:
-  release_reports: False
-  fail_on: ERROR
-  use_labels: False
-  custom_profile: True
-  report_on:
-    - edit
-  custom_sparql_checks:
-    - equivalent-classes
-    - trailing-whitespace
-    - owldef-self-reference
-    - xref-syntax
-    - nolabels
-  custom_sparql_exports:
-    - basic-report
-    - class-count-by-prefix
-    - edges
-    - xrefs
-    - obsoletes
-    - synonyms
+robot:
+  reasoner: ELK
+  report:
+    release_reports: False
+    fail_on: ERROR
+    use_labels: False
+    custom_profile: True
+    report_on:
+      - edit
+    custom_sparql_checks:
+      - equivalent-classes
+      - trailing-whitespace
+      - owldef-self-reference
+      - xref-syntax
+      - nolabels
+    custom_sparql_exports:
+      - basic-report
+      - class-count-by-prefix
+      - edges
+      - xrefs
+      - obsoletes
+      - synonyms
 
